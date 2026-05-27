@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Cart | Likha ni Lai</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* Typography and Core Theme Locks */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+            color: #1a120b;
+        }
+        h1, h2, h3, h4, h5, .logo {
+            font-family: 'Cormorant Garamond', serif !important;
+            letter-spacing: 1px;
+        }
+        
+        /* Header Block Section */
+        .page-header {
+            background-color: #fcfbfa;
+            border-bottom: 1px solid #f2ede7;
+            padding: 60px 0;
+        }
+        .page-title {
+            font-size: 3rem;
+            font-weight: 600;
+            color: #1a120b;
+        }
+        .page-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: #6c757d;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        .title-line {
+            background: #8c5a2b;
+            width: 60px;
+            height: 1px;
+            margin: 15px auto;
+        }
+
+        /* Cart Content Main Layout Containers */
+        .cart-section {
+            padding: 60px 0 90px 0;
+        }
+        .cart-container {
+            border: 1px solid #f2ede7;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 0px;
+            margin-bottom: 30px;
+        }
+        .cart-container h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            border-bottom: 1px solid #f2ede7;
+            padding-bottom: 12px;
+            color: #1a120b;
+        }
+
+        /* Premium Table Aesthetics */
+        .custom-table {
+            border-color: #f2ede7;
+        }
+        .custom-table thead th {
+            background-color: #1a120b !important;
+            color: #ffffff !important;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            padding: 14px;
+            border: none;
+        }
+        .custom-table td {
+            padding: 18px 14px;
+            font-size: 0.95rem;
+            color: #2b1f14;
+        }
+        
+        /* Elegant Action / Interactive Buttons */
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #c94a4a;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        .remove-btn:hover {
+            color: #802020;
+        }
+        .submit-btn {
+            font-family: 'Montserrat', sans-serif;
+            background: #1a120b;
+            color: #ffffff;
+            border-radius: 0px;
+            letter-spacing: 1px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 14px 20px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            border: none;
+        }
+        .submit-btn:hover {
+            background: #8c5a2b;
+            color: #ffffff;
+        }
+
+        /* Input Form styling */
+        .form-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #8c5a2b;
+            margin-bottom: 6px;
+        }
+        .premium-input {
+            border: 1px solid #dcd1c4;
+            border-radius: 0px;
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #1a120b;
+            transition: all 0.3s ease;
+        }
+        .premium-input:focus {
+            border-color: #8c5a2b;
+            box-shadow: none;
+            background-color: #fcfbfa;
+        }
+
+        /* Order Summary Box Badge Card styling */
+        .summary-box {
+            background-color: #fcfbfa;
+            border: 1px solid #f2ede7;
+            padding: 24px;
+        }
+        .total-text {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a120b;
+            border-bottom: 1px solid #e0d5c8;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .badge-confirmed {
+            background-color: #e4efe7 !important;
+            color: #2b6138 !important;
+            border: 1px solid #c3decb;
+            border-radius: 0px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* High-End Order Tracking System Layout */
+        .tracking-line {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: relative;
+            padding-left: 20px;
+            margin-top: 20px;
+        }
+        .tracking-line::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 10px;
+            bottom: 10px;
+            width: 1px;
+            background-color: #e0d5c8;
+        }
+        .tracking-item {
+            position: relative;
+            padding-left: 20px;
+        }
+        .tracking-icon {
+            position: absolute;
+            left: -24px;
+            top: 2px;
+            background: #ffffff;
+            border: 1px solid #dcd1c4;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0px; /* Hide raw icon elements unless styled natively */
+            transition: all 0.3s ease;
+        }
+        .tracking-item h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #6c757d;
+            margin: 0 0 4px 0;
+        }
+        .tracking-item p {
+            font-size: 0.8rem;
+            color: #a09284;
+            margin: 0;
+            font-weight: 300;
+        }
+        
+        /* Active Status Progression Highlights */
+        .active-track h6 {
+            color: #8c5a2b;
+        }
+        .active-track p {
+            color: #1a120b;
+        }
+        .active-track .tracking-icon {
+            background: #8c5a2b;
+            border-color: #8c5a2b;
+        }
+    </style>
+</head>
+
+<body onload="displayCart()">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand logo fs-2 fw-bold" href="index.html" style="color: #1a120b;">Likha ni Lai</a>
+        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            ☰
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto text-center nav-links">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item"><a class="nav-link active" href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HEADER -->
+<section class="page-header">
+    <div class="container text-center">
+        <span class="text-uppercase small tracking-wider fw-semibold text-muted mb-1 d-block">Your Curation</span>
+        <h1 class="page-title text-uppercase">Shopping Cart</h1>
+        <div class="title-line"></div>
+        <p class="page-subtitle">
+            Review your handmade Filipino products meticulously crafted by regional boutique master artisans before secure checkout execution.
+        </p>
+    </div>
+</section>
+
+<!-- CART CONTENT GRID -->
+<section class="container cart-section">
+    <div class="row g-5">
+
+        <div class="col-lg-7">
+            <div class="cart-container shadow-sm">
+                <h3 class="mb-4">Selected Treasures</h3>
+                <div class="table-responsive">
+                    <table class="table align-middle custom-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 55%;">Product</th>
+                                <th style="width: 25%;">Price</th>
+                                <th style="width: 20%;" class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PREMIUM ORDER TRACKING TIMELINE -->
+            <div class="cart-container mt-4 d-none shadow-sm" id="trackingCard">
+                <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+                    <h3 class="m-0 border-0 p-0">Track Shipment</h3>
+                    <span class="badge badge-confirmed px-3 py-2">
+                        Order Confirmed
+                    </span>
+                </div>
+
+                <div class="tracking-line">
+                    <!-- Step 1 -->
+                    <div class="tracking-item active-track">
+                        <div class="tracking-icon"></div>
+                        <h6>Order Safely Placed</h6>
+                        <p>Your regional heritage purchase has been safely recorded.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="tracking-item" id="prepareStep">
+                        <div class="tracking-icon"></div>
+                        <h6>Preparing Handcrafted Goods</h6>
+                        <p>Artisans are carefully boxing your tailored products.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="tracking-item" id="transitStep">
+                        <div class="tracking-icon"></div>
+                        <h6>In Courier Transit</h6>
+                        <p>Your premium package package is on its way to your destination.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="tracking-item" id="deliveredStep">
+                        <div class="tracking-icon"></div>
+                        <h6>Successfully Delivered</h6>
+                        <p>Parcel collection has arrived safely at its designated address.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: MINIMAL DETAILS CHECKOUT FORM -->
+        <div class="col-lg-5">
+            <div class="cart-container shadow-sm">
+                <h3 class="mb-4">Checkout Registry</h3>
+                
+                <form id="checkoutForm">
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control premium-input" id="customerName" placeholder="Laizza Flores" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text" class="form-control premium-input" id="customerPhone" placeholder="0917XXXXXXX" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Delivery Destination Address</label>
+                        <textarea class="form-control premium-input" id="customerAddress" rows="3" placeholder="House/Building No., Street Name, Barangay, City, Province" required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Payment Gateway Method</label>
+                        <select class="form-control premium-input text-secondary" id="paymentMethod" required>
+                            <option value="">Select Option</option>
+                            <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                            <option value="GCash">GCash Payment Network</option>
+                            <option value="Maya">Maya Digital Wallet</option>
+                        </select>
+                    </div>
+
+                    <!-- CONDITIONAL E-WALLET BLOCK -->
+                    <div id="ewalletDetails" style="display:none;" class="p-3 mb-3 border bg-light">
+                        <div class="mb-3">
+                            <label class="form-label">E-Wallet Mobile Number</label>
+                            <input type="text" class="form-control premium-input" id="ewalletNumber" placeholder="0917XXXXXXX">
+                        </div>
+                        <div class="mb-0">
+                            <label class="form-label">Registered Account Name</label>
+                            <input type="text" class="form-control premium-input" id="ewalletName" placeholder="Juan Dela Cruz">
+                        </div>
+                    </div>
+
+                    <!-- INVOICE TOTAL & SUBMIT STATEMENT -->
+                    <div class="summary-box mt-4">
+                        <h5 class="text-uppercase tracking-wider small fw-bold text-muted mb-2">Invoice Summary</h5>
+                        <h4 class="total-text">
+                            Total: <span style="font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 1.6rem; color: #8c5a2b;">₱<span id="total">0</span></span>
+                        </h4>
+                        
+                        <button type="submit" class="btn submit-btn w-100">
+                            Place Order 
+                        </button>
+                        
+                        <p id="checkoutMessage" class="mt-3 text-center small fw-semibold text-success"></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer py-4" style="background: #ffffff; border-top: 1px solid #2b1f14;">
+    <p class="m-0 text-uppercase small tracking-widest text-muted text-center" style="font-size: 11px; font-family: 'Montserrat', sans-serif;">
+        Likha ni Lai © 2026 | Uniquely Filipino Heritage
+    </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
